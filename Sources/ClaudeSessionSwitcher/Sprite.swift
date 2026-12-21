@@ -1,6 +1,6 @@
 import AppKit
 
-// The 24 sticker cats cut from his image (Resources/cats/cat01.png … cat24.png, in row order), drawn
+// The 24 sticker cats cut from a sticker sheet (Resources/cats/cat01.png … cat24.png, in row order), drawn
 // nearest-neighbour so they stay pixel-crisp. catNN_side.png holds that cat's walk cycle: its exact sitting
 // head on a small side-view body, facing right: four walk frames then two eating frames (head dipped).
 // catNN_sleep.png is the band of the sitting sprite around the eyes with the eyes closed.
