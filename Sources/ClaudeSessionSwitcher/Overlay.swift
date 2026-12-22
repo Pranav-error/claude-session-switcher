@@ -345,6 +345,10 @@ final class CatOverlay {
                                                queue: .main, using: refresh)
         let ws = NSWorkspace.shared.notificationCenter
         ws.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main, using: refresh)
+        // A still cat runs no timer, so nothing re-orders it; bring the panels onto the new Space.
+        ws.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.followSpace()
+        }
         ws.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main, using: refresh)
         refreshFloor()
     }
@@ -570,6 +574,14 @@ final class CatOverlay {
         syncBall()
         if before != (view.pose, view.count, view.label, view.facingRight) { view.needsDisplay = true }
         syncTimers()
+    }
+
+    private func followSpace() {
+        guard enabled else { return }
+        for p in [panel, bowlPanel, ballPanel] where p.isVisible || p === panel {
+            p.orderFrontRegardless()
+        }
+        if bowlPanel.isVisible { bowlPanel.order(.above, relativeTo: panel.windowNumber) }
     }
 
     private func stopAll() {
